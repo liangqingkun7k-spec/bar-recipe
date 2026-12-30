@@ -1,0 +1,1020 @@
+{
+  "version": "2026.12.31.1",
+  "updatedAt": "2026-12-31 01:08",
+  "isExample": false,
+  "note": "由 V1.7 内置配方快照转换的离线初始数据，共 105 条。后续在离线配方管理页修改并导出新版 recipes.json。",
+  "recipes": [
+    {
+      "id": "recipe-001",
+      "category": "经典和偶见",
+      "name": "生椰杨枝甘露",
+      "altLabel": "备注",
+      "coldFlow": "西柚+晶球+椰奶冻至130；椰浆100+芒150+茶200+水250",
+      "altFlow": "超大：100+200+300+400；入杯搅拌（另有刻度线说法100/200/300/400，待确认）",
+      "pinyinInitials": "syyzgl"
+    },
+    {
+      "id": "recipe-002",
+      "category": "经典和偶见",
+      "name": "标准美式（加浓/深烘）",
+      "altLabel": "热饮",
+      "coldFlow": "水上+冰+咖",
+      "altFlow": "咖+热水距杯口15mm",
+      "pinyinInitials": "bzms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-003",
+      "category": "经典和偶见",
+      "name": "拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "奶上+咖+冰",
+      "altFlow": "咖+牛奶300/400（燕麦奶400/500）+加热",
+      "pinyinInitials": "nt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-004",
+      "category": "经典和偶见",
+      "name": "丝绒拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "丝绒70/100+奶上+冰+咖",
+      "altFlow": "咖+70/100丝绒+牛奶350/450",
+      "pinyinInitials": "srnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-005",
+      "category": "经典和偶见",
+      "name": "小黄油美式",
+      "altLabel": "热饮",
+      "coldFlow": "水上+黄油70/100+冰+咖（全冰去水为官方选项，不加水）",
+      "altFlow": "咖+70/100黄油+热水距杯口15mm",
+      "pinyinInitials": "xhyms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-006",
+      "category": "经典和偶见",
+      "name": "小黄油拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "黄油70/100+奶上+冰+咖",
+      "altFlow": "咖+70/100黄油+牛奶350/450",
+      "pinyinInitials": "xhynt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-007",
+      "category": "经典和偶见",
+      "name": "乳酸菌美式",
+      "altLabel": "气泡版",
+      "coldFlow": "乳酸菌底+水上+冰+咖（只做冰，不可少冰去冰）",
+      "altFlow": "气泡：苏下+12冰+苏+咖",
+      "pinyinInitials": "rsjms",
+      "temperature": "冰/气泡版"
+    },
+    {
+      "id": "recipe-008",
+      "category": "经典和偶见",
+      "name": "卡布奇诺",
+      "altLabel": "热饮",
+      "coldFlow": "—",
+      "altFlow": "咖+牛奶250/350+卡布奇诺蒸汽",
+      "pinyinInitials": "kbqn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-009",
+      "category": "经典和偶见",
+      "name": "精萃澳瑞白",
+      "altLabel": "热饮",
+      "coldFlow": "奶上+冰+咖",
+      "altFlow": "咖+牛奶350/450+澳瑞白蒸汽；燕麦奶400/500",
+      "pinyinInitials": "jcarb",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-010",
+      "category": "经典和偶见",
+      "name": "焦糖玛奇朵（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "香草糖浆+奶上+冰+咖+淋焦糖",
+      "altFlow": "香草糖浆+牛奶300/400+蒸汽+咖+淋焦糖；燕麦奶400/500",
+      "pinyinInitials": "jtmqd",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-011",
+      "category": "经典和偶见",
+      "name": "耶加雪菲美式/拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "200水/200奶+咖+冰；特仑苏200+咖+3C+冰",
+      "altFlow": "咖+热水；咖+奶250+SOE拿铁蒸汽",
+      "pinyinInitials": "yjxfmsnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-012",
+      "category": "生椰",
+      "name": "高钾可可椰子水",
+      "altLabel": "备注",
+      "coldFlow": "椰水上+冰+巧50（配高钾吸管）",
+      "altFlow": "不可少冰去冰",
+      "pinyinInitials": "gjkkyzs"
+    },
+    {
+      "id": "recipe-013",
+      "category": "生椰",
+      "name": "高钾抹茶椰子水",
+      "altLabel": "备注",
+      "coldFlow": "椰水上+冰+抹茶50（配高钾吸管）",
+      "altFlow": "不可少冰去冰",
+      "pinyinInitials": "gjmcyzs"
+    },
+    {
+      "id": "recipe-014",
+      "category": "生椰",
+      "name": "双椰/闪椰",
+      "altLabel": "热饮",
+      "coldFlow": "椰浆底+椰水上+冰+咖",
+      "altFlow": "—",
+      "pinyinInitials": "sysy",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-015",
+      "category": "生椰",
+      "name": "生椰拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "椰浆上+冰+咖",
+      "altFlow": "热：咖+350/450椰浆",
+      "pinyinInitials": "synt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-016",
+      "category": "生椰",
+      "name": "生椰丝绒拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "丝绒70/100+椰浆上+冰+咖",
+      "altFlow": "咖+70/100丝绒+椰浆350/450",
+      "pinyinInitials": "sysrnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-017",
+      "category": "生椰",
+      "name": "轻椰茉莉拿铁",
+      "altLabel": "备注",
+      "coldFlow": "椰浆下+茶上+冰+咖（只做冰）",
+      "altFlow": "轻：下线",
+      "pinyinInitials": "qymlnt"
+    },
+    {
+      "id": "recipe-018",
+      "category": "生椰",
+      "name": "椰青冰萃美式",
+      "altLabel": "备注",
+      "coldFlow": "椰水上+冰+咖",
+      "altFlow": "青：椰水",
+      "pinyinInitials": "yqbcms"
+    },
+    {
+      "id": "recipe-019",
+      "category": "生椰",
+      "name": "轻咖椰子水（超大杯）",
+      "altLabel": "热饮",
+      "coldFlow": "椰子水+50绿咖+冰",
+      "altFlow": "—",
+      "pinyinInitials": "qkyzs",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-020",
+      "category": "果类",
+      "name": "羽衣轻体果蔬茶",
+      "altLabel": "备注",
+      "coldFlow": "羽衣150/250+茶至250/350+水至350/450（含糖浆，糖度可选）",
+      "altFlow": "去冰补茶",
+      "pinyinInitials": "yyqtgsc"
+    },
+    {
+      "id": "recipe-021",
+      "category": "果类",
+      "name": "葡萄冰萃美式（气泡）",
+      "altLabel": "热饮",
+      "coldFlow": "果汁底+苏下+冰+苏+咖",
+      "altFlow": "—",
+      "pinyinInitials": "ptbcms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-022",
+      "category": "果类",
+      "name": "葡萄冰茶",
+      "altLabel": "热饮",
+      "coldFlow": "葡萄果肉+果汁底+水上+冰+茶（含糖浆）",
+      "altFlow": "—",
+      "pinyinInitials": "ptbc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-023",
+      "category": "果类",
+      "name": "苹果C美式/冰茶",
+      "altLabel": "热饮",
+      "coldFlow": "果汁底+水上+冰+咖/茶",
+      "altFlow": "果汁100+咖/50茶+热水距杯口10mm",
+      "pinyinInitials": "pgcmsbc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-024",
+      "category": "果类",
+      "name": "柚C美式/冰茶",
+      "altLabel": "热饮",
+      "coldFlow": "果汁底+水上+冰+咖/茶",
+      "altFlow": "果汁100+50茶+热水距杯口10mm",
+      "pinyinInitials": "ycmsbc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-025",
+      "category": "果类",
+      "name": "橙C美式/冰茶",
+      "altLabel": "热饮",
+      "coldFlow": "果汁底+水上+（美式+鲜切橙片2/3片）+冰+咖/茶",
+      "altFlow": "果汁100+（美式+2/3片）+咖/50茶+热水距杯口10mm",
+      "pinyinInitials": "ccmsbc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-026",
+      "category": "抹茶",
+      "name": "一杯清抹",
+      "altLabel": "热饮",
+      "coldFlow": "水上+冰+抹茶50",
+      "altFlow": "抹茶50+直饮水100+热水",
+      "pinyinInitials": "ybqm",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-027",
+      "category": "抹茶",
+      "name": "抹茶好喝椰",
+      "altLabel": "热饮",
+      "coldFlow": "椰浆上+冰+抹茶",
+      "altFlow": "椰浆350+抹茶400+加热",
+      "pinyinInitials": "mchhy",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-028",
+      "category": "抹茶",
+      "name": "瑞之抹茶",
+      "altLabel": "热饮",
+      "coldFlow": "牛乳30+奶100/150+抹茶150/200+茶300/400+冰",
+      "altFlow": "牛乳30+奶100/150+抹茶150/200+茶400/500热",
+      "pinyinInitials": "rzmc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-029",
+      "category": "抹茶",
+      "name": "抹茶丝绒拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "70丝绒+水上+冰+抹茶（50）",
+      "altFlow": "抹茶50+丝绒70+热水",
+      "pinyinInitials": "mcsrnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-030",
+      "category": "抹茶",
+      "name": "抹茶拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "牛乳30+奶上+冰+抹茶",
+      "altFlow": "牛乳30+奶350+抹茶400+加热",
+      "pinyinInitials": "mcnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-031",
+      "category": "抹茶",
+      "name": "抹茶奶酪拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "奶酪70/100+奶上+冰+抹茶（奶基可换燕麦奶）",
+      "altFlow": "奶酪70/100+牛奶350/450+抹茶400/500",
+      "pinyinInitials": "mcnlnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-032",
+      "category": "全冰",
+      "name": "全冰经典拿铁",
+      "altLabel": "备注",
+      "coldFlow": "奶下+冰满+咖+冰",
+      "altFlow": "不支持少冰去冰",
+      "pinyinInitials": "qbjdnt"
+    },
+    {
+      "id": "recipe-033",
+      "category": "全冰",
+      "name": "全冰黑巧美式（香草）",
+      "altLabel": "备注",
+      "coldFlow": "乳基底70/100+巧30+冰+咖+冰（全冰去水，不满杯）",
+      "altFlow": "多黑巧60；乳基底可选：液体奶酪/丝绒/椰浆",
+      "pinyinInitials": "qbhqms"
+    },
+    {
+      "id": "recipe-034",
+      "category": "全冰",
+      "name": "全冰奶酪美式（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "奶酪70/100+冰+咖",
+      "altFlow": "—",
+      "pinyinInitials": "qbnlms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-035",
+      "category": "茉莉",
+      "name": "紫葡萄茉莉冰奶",
+      "altLabel": "备注",
+      "coldFlow": "果汁底+茶中+水上+70/100奶油牛乳+冰（糖度仅微甜/不另外加糖）",
+      "altFlow": "去冰去茶加水",
+      "pinyinInitials": "zptmlbn"
+    },
+    {
+      "id": "recipe-036",
+      "category": "茉莉",
+      "name": "小苹果茉莉冰奶",
+      "altLabel": "备注",
+      "coldFlow": "果汁底+茶中+水上+70/100奶油牛乳+冰",
+      "altFlow": "去冰去茶加水",
+      "pinyinInitials": "xpgmlbn"
+    },
+    {
+      "id": "recipe-037",
+      "category": "茉莉",
+      "name": "茉莉花香拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "牛乳30+茶中+奶上+冰+咖",
+      "altFlow": "咖+牛乳30+茶250+奶400/500",
+      "pinyinInitials": "mlhxnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-038",
+      "category": "茉莉",
+      "name": "茉莉花香美式",
+      "altLabel": "热饮",
+      "coldFlow": "水上+咖+冰+茶",
+      "altFlow": "茶100+咖+热水距杯口15mm",
+      "pinyinInitials": "mlhxms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-039",
+      "category": "茉莉",
+      "name": "鲜萃轻轻茉莉",
+      "altLabel": "热饮",
+      "coldFlow": "牛乳30+奶至100/150+茶至300/400+冰（含轻咖可选）",
+      "altFlow": "牛乳30+奶至100+茶至400",
+      "pinyinInitials": "xcqqml",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-040",
+      "category": "冰沙",
+      "name": "椰蓝酸奶饮",
+      "altLabel": "热饮",
+      "coldFlow": "牛奶底+椰浆下+蓝丝绒2+16oz冰4D；晶球2+酸奶底+椰奶冻下",
+      "altFlow": "—",
+      "pinyinInitials": "ylsny",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-041",
+      "category": "冰沙",
+      "name": "高蛋白椰蓝酸奶饮",
+      "altLabel": "热饮",
+      "coldFlow": "牛奶底+椰浆下+蓝丝绒2+胶原3+16oz冰4D；晶球2+酸奶底+椰奶冻下",
+      "altFlow": "—",
+      "pinyinInitials": "gdbylsny",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-042",
+      "category": "冰沙",
+      "name": "高蛋白芒果椰蓝酸奶饮",
+      "altLabel": "热饮",
+      "coldFlow": "牛奶底+椰浆下+蓝2+胶原3+16oz冰4D；晶球2+酸奶底+芒果下",
+      "altFlow": "—",
+      "pinyinInitials": "gdbmgylsny",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-043",
+      "category": "冰沙",
+      "name": "芒果椰蓝酸奶饮",
+      "altLabel": "热饮",
+      "coldFlow": "牛奶底+椰浆下+蓝2+16oz冰4D；晶球2+酸奶底+芒果下",
+      "altFlow": "—",
+      "pinyinInitials": "mgylsny",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-044",
+      "category": "冰沙",
+      "name": "香蕉可可酸奶饮（香蕉）",
+      "altLabel": "热饮",
+      "coldFlow": "香蕉糖+牛奶底+巧下+16oz冰4D；燕麦2+酸奶底+香蕉下（仅特大杯冰沙）",
+      "altFlow": "—",
+      "pinyinInitials": "xjkksny",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-045",
+      "category": "冰沙",
+      "name": "高蛋白香蕉可可酸奶饮",
+      "altLabel": "热饮",
+      "coldFlow": "香蕉糖+牛奶底+巧下+胶原3+16oz冰4D；燕麦2+酸奶底+香蕉下（仅特大杯冰沙）",
+      "altFlow": "—",
+      "pinyinInitials": "gdbxjkksny",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-046",
+      "category": "泰奶",
+      "name": "咸法酪泰奶（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "泰奶150/200+红茶300/400+冰+咸芝士奶盖（糖度无标准甜）",
+      "altFlow": "泰奶150/200+红茶400/500+加热+咸芝士奶盖",
+      "pinyinInitials": "xfltn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-047",
+      "category": "泰奶",
+      "name": "经典泰奶（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "泰奶150/200+红茶300/400+冰",
+      "altFlow": "泰奶150/200+红茶至400/500",
+      "pinyinInitials": "jdtn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-048",
+      "category": "泰奶",
+      "name": "泰奶鸳鸯拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "泰奶底+奶上+冰+咖（仅大杯）",
+      "altFlow": "咖+泰奶100+奶至400",
+      "pinyinInitials": "tnyynt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-049",
+      "category": "泰奶",
+      "name": "黑糖珍珠泰奶",
+      "altLabel": "热饮",
+      "coldFlow": "粉圆1+泰奶150/200+红茶300/400+冰（仅不另外加糖）",
+      "altFlow": "粉圆1+泰奶150/200+红茶400/500",
+      "pinyinInitials": "htzztn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-050",
+      "category": "珍珠",
+      "name": "经典珍珠奶茶（按需加咖）",
+      "altLabel": "热饮",
+      "coldFlow": "粉圆2+70/100丝绒+奶至100/150+红茶200/300",
+      "altFlow": "粉圆2+70/100丝绒+奶至100/150+红茶300/400",
+      "pinyinInitials": "jdzznc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-051",
+      "category": "珍珠",
+      "name": "小黄油珍珠奶茶",
+      "altLabel": "热饮",
+      "coldFlow": "粉圆2+咖+70/100黄油+奶至100/150+红茶200/300",
+      "altFlow": "粉圆2+咖+70/100黄油+奶至100/150+红茶300/400",
+      "pinyinInitials": "xhyzznc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-052",
+      "category": "珍珠",
+      "name": "黑糖珍珠牛乳",
+      "altLabel": "热饮",
+      "coldFlow": "粉圆2+奶至200/300+冰",
+      "altFlow": "粉圆2+奶至300/400+加热",
+      "pinyinInitials": "htzznr",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-053",
+      "category": "珍珠",
+      "name": "黑糖珍珠可可",
+      "altLabel": "热饮",
+      "coldFlow": "粉圆1+奶酪70/100+巧70/100+奶至300/400+冰",
+      "altFlow": "粉圆1+奶酪70/100+巧70/100+奶至400/500+加热10mm",
+      "pinyinInitials": "htzzkk",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-054",
+      "category": "新品",
+      "name": "草莓慕斯拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "草莓糖+草莓1+牛乳30+奶上+冰15/20+咖+奶油2.5",
+      "altFlow": "草莓糖+草莓1+咖+牛乳30+奶350/450+加热15/10+奶油1.5",
+      "pinyinInitials": "cmmsnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-055",
+      "category": "新品",
+      "name": "草莓抹茶拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "草莓2/3+奶上+奶油牛乳70/100+冰15/20+抹茶30",
+      "altFlow": "—",
+      "pinyinInitials": "cmmcnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-056",
+      "category": "新品",
+      "name": "草莓珍珠奶茶",
+      "altLabel": "热饮",
+      "coldFlow": "珍珠1+草莓1+茉莉中+奶上+奶油牛乳70/100+冰",
+      "altFlow": "珍珠1+草莓1+奶油牛乳70/100+茉莉70/100+奶350/450",
+      "pinyinInitials": "cmzznc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-057",
+      "category": "新品",
+      "name": "香蕉可可奶",
+      "altLabel": "热饮",
+      "coldFlow": "香蕉糖浆（少少甜2泵/微甜1泵）+燕麦爆珠2平勺+速冻香蕉泥至100/130+液体奶酪70/100+巧克力预调液70/100+牛奶至200/300，搅拌8圈+冰至满杯",
+      "altFlow": "香蕉糖浆（少少甜2泵/微甜1泵）+速冻香蕉泥100+液体奶酪70/100+巧克力预调液70/100+牛奶至350/450，高温蒸汽，距杯口10mm搅拌8圈（热版无燕麦爆珠、无需吸管）",
+      "pinyinInitials": "xjkkn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-058",
+      "category": "新品",
+      "name": "褚橙拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "冰糖橙糖浆（标准甜4泵/少甜3泵/少少甜2泵）+北海道丝绒厚乳70/100+牛奶至冰杯上线，搅拌8圈+冰距杯口15/20mm+浓缩",
+      "altFlow": "冰糖橙糖浆+浓缩+丝绒厚乳70/100+牛奶至350/450（常温牛奶门店至400/500），高温蒸汽，距杯口10mm",
+      "pinyinInitials": "ccnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-059",
+      "category": "新品",
+      "name": "橙C茉莉冰奶",
+      "altLabel": "备注",
+      "coldFlow": "原味糖浆（少少甜2泵/微甜1泵）+冷冻调制血橙至100+茉莉茶汤至中线+直饮水至上线+奶油牛乳70，搅拌8圈+冰至满杯",
+      "altFlow": "去茶底版：不加茶汤，其余同（仅冰）",
+      "pinyinInitials": "ccmlbn"
+    },
+    {
+      "id": "recipe-060",
+      "category": "新品",
+      "name": "冬至五养拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "原味糖浆（标准甜4泵/少甜3泵/少少甜2泵/微甜1泵）+黑芝麻饮料至冰杯上线，搅拌8圈+冰距杯口15/20mm+浓缩",
+      "altFlow": "原味糖浆+浓缩+黑芝麻饮料至400/500，高温蒸汽，距杯口10mm",
+      "pinyinInitials": "dzwynt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-061",
+      "category": "新品",
+      "name": "冬至五养木薯炖奶",
+      "altLabel": "热饮",
+      "coldFlow": "原味糖浆（标准甜4泵/少甜3泵/少少甜2泵/微甜1泵）+木薯3平勺+黑糖粉圆1平勺+海石花晶条1平勺+燕窝银耳酱1平勺+桃胶1平勺+牛奶30+黑芝麻饮料至150，搅拌8圈+冰距杯口10mm",
+      "altFlow": "原味糖浆+木薯3平勺+粉圆1平勺+晶条1平勺+银耳酱1平勺+桃胶1平勺+牛奶30+黑芝麻饮料至250，高温蒸汽，距杯口10mm搅拌8圈（直筒杯，配粗吸管+叉勺）",
+      "pinyinInitials": "dzwymsdn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-062",
+      "category": "新品",
+      "name": "云南白美式",
+      "altLabel": "热饮",
+      "coldFlow": "水上+牛乳30+冰15mm+咖",
+      "altFlow": "咖+30牛乳+热水15mm",
+      "pinyinInitials": "ynbms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-063",
+      "category": "新品",
+      "name": "茶会·浓欧蕾（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "香草糖浆（少少甜2泵/微甜1泵）+液体奶酪70+牛奶至冰杯100刻度+直饮水至冰杯上线，搅拌8圈+冰距杯口20mm+浓缩（仅大杯）",
+      "altFlow": "香草糖浆+浓缩+液体奶酪70+牛奶30+热水距杯口10mm，搅拌8圈",
+      "pinyinInitials": "chnol",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-064",
+      "category": "新品",
+      "name": "茶会·朗姆欧蕾（朗姆）",
+      "altLabel": "热饮",
+      "coldFlow": "朗姆葡萄糖浆（少甜3泵/少少甜2泵/微甜1泵）+液体奶酪70+牛奶至冰杯100刻度+直饮水至冰杯上线，搅拌8圈+冰距杯口20mm+浓缩（仅大杯）",
+      "altFlow": "朗姆葡萄糖浆+浓缩+液体奶酪70+牛奶30+热水距杯口10mm，搅拌8圈",
+      "pinyinInitials": "chlmol",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-065",
+      "category": "比较新",
+      "name": "巴拿拿拿铁（香蕉）",
+      "altLabel": "热饮",
+      "coldFlow": "奶油香蕉糖浆（标准甜4泵/少甜3泵/少少甜2泵）+牛乳饮料30+牛奶至冰杯上线，搅拌8圈+冰距杯口15/20mm+浓缩",
+      "altFlow": "奶油香蕉糖浆+浓缩+牛乳饮料30+牛奶至350/450（常温牛奶门店至400/500），高温蒸汽，距杯口10mm",
+      "pinyinInitials": "bnnnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-066",
+      "category": "比较新",
+      "name": "云南深烘美式",
+      "altLabel": "热饮",
+      "coldFlow": "水上+冰+咖",
+      "altFlow": "咖+热水距杯口15mm",
+      "pinyinInitials": "ynshms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-067",
+      "category": "比较新",
+      "name": "云南深烘拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "奶上+咖+冰",
+      "altFlow": "咖+奶至350/450+加热10mm",
+      "pinyinInitials": "ynshnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-068",
+      "category": "比较新",
+      "name": "苹果肉桂美式（肉桂）",
+      "altLabel": "热饮",
+      "coldFlow": "肉桂糖浆+苹果底+水上+鲜橙片2/3+冰15/20+咖",
+      "altFlow": "肉桂糖浆+鲜橙片2/3+苹果底+咖+热水15mm",
+      "pinyinInitials": "pgrgms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-069",
+      "category": "比较新",
+      "name": "可可黑巧（海盐焦糖）",
+      "altLabel": "热饮",
+      "coldFlow": "奶酪70/100+巧70/100+奶上+冰20mm+可奶盖+粉",
+      "altFlow": "奶酪70/100+巧70/100+奶350/450+加热+可奶盖10mm+粉",
+      "pinyinInitials": "kkhq",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-070",
+      "category": "比较新",
+      "name": "可可黑巧美式（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "奶酪70/100+巧70/100+水上+冰20mm+咖",
+      "altFlow": "咖+奶酪70/100+巧70/100+热水15mm",
+      "pinyinInitials": "kkhqms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-071",
+      "category": "比较新",
+      "name": "可可黑巧拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "黄油70/100+巧70/100+奶上+咖+冰20mm+可奶盖+粉",
+      "altFlow": "咖+黄油70/100+巧70/100+奶350/450+加热20+可奶盖10+粉",
+      "pinyinInitials": "kkhqnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-072",
+      "category": "比较新",
+      "name": "紫苏桃气泡美式",
+      "altLabel": "热饮",
+      "coldFlow": "桃丁1+蜜桃底+苏下+冰+苏+咖",
+      "altFlow": "—",
+      "pinyinInitials": "zstqpms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-073",
+      "category": "比较新",
+      "name": "木薯桃胶炖奶",
+      "altLabel": "热饮",
+      "coldFlow": "木薯3+粉圆1+晶条1+银耳1+桃胶1+奶至150+冰10mm",
+      "altFlow": "木薯3+粉圆1+晶条1+银耳1+桃胶1+奶至250热10mm",
+      "pinyinInitials": "mstjdn",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-074",
+      "category": "比较新",
+      "name": "小轻酪美式（香草）",
+      "altLabel": "热饮",
+      "coldFlow": "香草糖浆+水上+奶酪70/100+冰+咖",
+      "altFlow": "咖+奶酪70/100+热水15mm",
+      "pinyinInitials": "xqlms",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-075",
+      "category": "比较新",
+      "name": "小黄油曲奇拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "黑糖黄油70/100+奶上+搅拌+咖+冰20mm+牛乳奶盖",
+      "altFlow": "咖+黑黄油70/100+奶350/450+加热+牛乳奶盖10mm",
+      "pinyinInitials": "xhyqqnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-076",
+      "category": "比较新",
+      "name": "每日乳酸菌冰茶",
+      "altLabel": "热饮",
+      "coldFlow": "乳酸菌底+水上+冰+茉莉花茶",
+      "altFlow": "—",
+      "pinyinInitials": "mrrsjbc",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-077",
+      "category": "比较新",
+      "name": "秋山楂美式1122",
+      "altLabel": "气泡版",
+      "coldFlow": "香水柠檬2/3捶3+沃柑山楂果汁底+水上+冰+咖",
+      "altFlow": "气泡：柠檬2/3捶3+果汁底+苏下+12/16冰+苏+咖",
+      "pinyinInitials": "qszms",
+      "temperature": "冰/气泡版"
+    },
+    {
+      "id": "recipe-078",
+      "category": "比较新",
+      "name": "秋山楂茉莉冰奶1122",
+      "altLabel": "备注",
+      "coldFlow": "沃柑山楂果汁底+茶中+水上+奶油牛乳70/100+冰",
+      "altFlow": "去茶底加水",
+      "pinyinInitials": "qszmlbn"
+    },
+    {
+      "id": "recipe-079",
+      "category": "比较新",
+      "name": "小奶酪拿铁",
+      "altLabel": "热饮",
+      "coldFlow": "奶酪70/100+鲜奶上+冰+咖啡",
+      "altFlow": "咖+奶酪70/100+鲜牛奶350/450",
+      "pinyinInitials": "xnlnt",
+      "temperature": "冰/热饮"
+    },
+    {
+      "id": "recipe-080",
+      "category": "特调",
+      "name": "虎斑橘",
+      "altLabel": "备注",
+      "coldFlow": "冰糖橙糖浆（少少甜2泵/微甜1泵）+黄油丝绒奶50+牛奶150搅拌8圈+浓缩+冰至满杯+牛乳奶盖至杯口+鲜橙刨削2次（每次3下+拍打3下）",
+      "altFlow": "12oz U型冰杯，不可去冰/少冰；不可售卖鲜果门店不刨橙皮",
+      "pinyinInitials": "hbj"
+    },
+    {
+      "id": "recipe-081",
+      "category": "预制",
+      "name": "桂花乌龙茶汤",
+      "altLabel": "原页标记",
+      "coldFlow": "茶包1/2个 · 80°C热水至600/1400刻度 · 泡10min · 冰至900/1800刻度，搅至全溶｜常温4h（含预制）",
+      "altFlow": "20261229",
+      "pinyinInitials": "ghwlct"
+    },
+    {
+      "id": "recipe-082",
+      "category": "预制",
+      "name": "茉莉茶汤",
+      "altLabel": "原页标记",
+      "coldFlow": "茶包1/2个 · 热水600/1400 · 泡8min · 冰至900/1800｜常温4h",
+      "altFlow": "官方指引",
+      "pinyinInitials": "mlct"
+    },
+    {
+      "id": "recipe-083",
+      "category": "预制",
+      "name": "青露茶汤",
+      "altLabel": "原页标记",
+      "coldFlow": "茶包1/2个 · 热水600/1400 · 泡8min · 冰至900/1800｜常温4h",
+      "altFlow": "20260703",
+      "pinyinInitials": "qlct"
+    },
+    {
+      "id": "recipe-084",
+      "category": "预制",
+      "name": "泰式红茶茶汤",
+      "altLabel": "原页标记",
+      "coldFlow": "茶包1/2个 · 热水700/1400 · 泡12min · 冰至900/1800｜常温4h",
+      "altFlow": "官方指引",
+      "pinyinInitials": "tshct"
+    },
+    {
+      "id": "recipe-085",
+      "category": "预制",
+      "name": "奇兰乌龙茶汤",
+      "altLabel": "原页标记",
+      "coldFlow": "茶包1/2个 · 热水600/1400 · 泡8min · 冰至900/1800｜常温4h",
+      "altFlow": "20260813",
+      "pinyinInitials": "qlwlct"
+    },
+    {
+      "id": "recipe-086",
+      "category": "预制",
+      "name": "椰云奶盖预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "预冷椰子奶油350/700g + 冷冻椰浆30/60 + 芝士奶盖粉15/30 · 奶泡杯按键2/B（椰子奶油别预冷太久）",
+      "altFlow": "20260319",
+      "pinyinInitials": "yyngyty"
+    },
+    {
+      "id": "recipe-087",
+      "category": "预制",
+      "name": "抹茶奶盖预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "预冷椰子奶油150/300g + 预冷椰浆50/100g + 抹茶预调液100/200g · 奶泡搅拌杯按键2/B，转2.4L冷水壶冷藏｜当日闭店废弃（应产7/16杯）",
+      "altFlow": "20261229",
+      "pinyinInitials": "mcngyty"
+    },
+    {
+      "id": "recipe-088",
+      "category": "预制",
+      "name": "芝士奶盖预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "原味糖浆10/20ml + 预冷牛奶100/200g + 淡奶油170/340g + 牛乳30/60g + 芝士奶盖粉25/50g · 奶泡杯按键2/B｜冷藏当日废弃",
+      "altFlow": "官方指引",
+      "pinyinInitials": "zsngyty"
+    },
+    {
+      "id": "recipe-089",
+      "category": "预制",
+      "name": "荔枝樱花云顶",
+      "altLabel": "原页标记",
+      "coldFlow": "奶200 + 荔枝饮20 + 青露70 + 樱花奶盖粉25 · 按键2/B",
+      "altFlow": "20260508",
+      "pinyinInitials": "lzyhyd"
+    },
+    {
+      "id": "recipe-090",
+      "category": "预制",
+      "name": "虎斑橘奶盖",
+      "altLabel": "原页标记",
+      "coldFlow": "海盐焦糖糖浆20/40ml + 预冷牛奶100/200g + 预冷淡奶油170/340g + 牛乳30/60g + 芝士奶盖粉25/50g · 奶泡杯按键2/B｜冷藏当日废弃，贴红贴纸区分",
+      "altFlow": "官方指引",
+      "pinyinInitials": "hbjng"
+    },
+    {
+      "id": "recipe-091",
+      "category": "预制",
+      "name": "牛乳奶盖",
+      "altLabel": "原页标记",
+      "coldFlow": "预冷牛乳175/350g + 海盐芝士奶盖粉23/45g · 奶泡杯按键2/B｜冷藏当日废弃（牛乳预冷4-48h）",
+      "altFlow": "官方指引",
+      "pinyinInitials": "nrng"
+    },
+    {
+      "id": "recipe-092",
+      "category": "预制",
+      "name": "黑黄油奶盖",
+      "altLabel": "原页标记",
+      "coldFlow": "牛乳150/300/600 + 黑黄油50/100/200 + 芝士奶盖粉8/15/30 · 按键2/B",
+      "altFlow": "20261008",
+      "pinyinInitials": "hhyng"
+    },
+    {
+      "id": "recipe-093",
+      "category": "预制",
+      "name": "可可奶盖预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "黄油丝绒风味奶100/200/300g + 预冷淡奶油70/140/210g + 巧克力预调液70/140/210g + 海盐芝士奶盖粉20/40/60g · 奶泡搅拌杯按键2/B，转2.4L冷水壶冷藏｜当日闭店废弃（应产4/9/14杯）",
+      "altFlow": "20261229",
+      "pinyinInitials": "kkngyty"
+    },
+    {
+      "id": "recipe-094",
+      "category": "预制",
+      "name": "椰子搅打奶油",
+      "altLabel": "原页标记",
+      "coldFlow": "预冷椰子奶油510g · 不锈钢奶油枪，气弹2支，摇10-15下｜冷藏次日闭店废弃（应产18杯）",
+      "altFlow": "20261229",
+      "pinyinInitials": "yzjdny"
+    },
+    {
+      "id": "recipe-095",
+      "category": "预制",
+      "name": "搅打奶油",
+      "altLabel": "原页标记",
+      "coldFlow": "奶油枪：香草糖浆4泵 + 淡奶油至510g · 搅8圈 · 气弹1支 · 摇10-15下｜冷藏2天",
+      "altFlow": "官方指引",
+      "pinyinInitials": "jdny"
+    },
+    {
+      "id": "recipe-096",
+      "category": "预制",
+      "name": "草莓搅打奶油",
+      "altLabel": "原页标记",
+      "coldFlow": "奶油枪：草莓糖浆8泵 + 淡奶油至510g · 搅8圈 · 气弹1支 · 摇10-15下｜冷藏当日废弃",
+      "altFlow": "官方指引",
+      "pinyinInitials": "cmjdny"
+    },
+    {
+      "id": "recipe-097",
+      "category": "预制",
+      "name": "青金桔清洗",
+      "altLabel": "原页标记",
+      "coldFlow": "青金桔半包/1包 · 水没过 · 浸泡清洗2次（戴手套）",
+      "altFlow": "20260703",
+      "pinyinInitials": "qjjqx"
+    },
+    {
+      "id": "recipe-098",
+      "category": "预制",
+      "name": "鲜橙、柠檬清洗",
+      "altLabel": "原页标记",
+      "coldFlow": "鲜果半包/1包 · 水没过 · 浸泡清洗2次（戴手套）",
+      "altFlow": "20260703",
+      "pinyinInitials": "xcnmqx"
+    },
+    {
+      "id": "recipe-099",
+      "category": "预制",
+      "name": "鲜果切片",
+      "altLabel": "原页标记",
+      "coldFlow": "柠檬片4-5g/片 · 橙片8-10g/片 · 苹果片5g/片｜当日鲜切不隔夜",
+      "altFlow": "20260703",
+      "pinyinInitials": "xgqp"
+    },
+    {
+      "id": "recipe-100",
+      "category": "预制",
+      "name": "冷萃咖啡液",
+      "altLabel": "原页标记",
+      "coldFlow": "滤袋手泡约18min（粉水量待官方图确认）",
+      "altFlow": "待确认",
+      "pinyinInitials": "lckfy"
+    },
+    {
+      "id": "recipe-101",
+      "category": "预制",
+      "name": "苹果碰预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "苹果汁200/400/800 + 气泡水100/200/400 · 搅匀（待官方图确认）",
+      "altFlow": "待确认",
+      "pinyinInitials": "pgpyty"
+    },
+    {
+      "id": "recipe-102",
+      "category": "预制",
+      "name": "巧克力预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "先热水后可可粉：150g+25g（2杯）/ 300g+50g（4杯）· 冰沙杯按键1/A｜常温当日废弃",
+      "altFlow": "官方指引",
+      "pinyinInitials": "qklyty"
+    },
+    {
+      "id": "recipe-103",
+      "category": "预制",
+      "name": "抹茶预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "先直饮水后抹茶粉：200g+22g（3杯）/ 400g+44g（6杯）· 冰沙杯按键1/A｜常温当日废弃",
+      "altFlow": "官方指引",
+      "pinyinInitials": "mcyty"
+    },
+    {
+      "id": "recipe-104",
+      "category": "预制",
+      "name": "泰奶预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "热水20/40/100/200g + 泰奶粉5/10/25/50g 搅25圈+ · 丝绒100/200/500/1000g + 液体奶酪30/60/150/300g 再搅25圈+｜冷藏当日废弃",
+      "altFlow": "官方指引",
+      "pinyinInitials": "tnyty"
+    },
+    {
+      "id": "recipe-105",
+      "category": "预制",
+      "name": "草莓预调液",
+      "altLabel": "原页标记",
+      "coldFlow": "草莓丁 : 草莓汁 = 1:1（各150/300/450/600g）· 份数盆搅匀｜冷藏当日废弃",
+      "altFlow": "官方指引",
+      "pinyinInitials": "cmyty"
+    }
+  ]
+}

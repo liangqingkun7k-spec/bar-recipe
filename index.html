@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吧台配方 · 查询</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    margin: 0; background: #f4f1ec; color: #222; }
+  header { background: #16365c; color: #fff; padding: 14px 20px; }
+  header h1 { margin: 0; font-size: 26px; }
+  header .meta { font-size: 14px; opacity: .9; margin-top: 4px; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 14px 16px 30px; }
+  #search { width: 100%; font-size: 20px; padding: 12px 14px; border: 2px solid #16365c;
+    border-radius: 10px; }
+  #chips { margin: 10px 0; }
+  .chip { display: inline-block; padding: 7px 14px; margin: 0 6px 8px 0; border-radius: 999px;
+    border: 1px solid #16365c; background: #fff; color: #16365c; cursor: pointer; font-size: 16px; }
+  .chip.on { background: #16365c; color: #fff; }
+  .layout { display: flex; gap: 16px; align-items: flex-start; }
+  #list { flex: 0 0 340px; max-height: calc(100vh - 210px); overflow-y: auto; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px 14px;
+    margin-bottom: 8px; cursor: pointer; }
+  .card:hover { border-color: #16365c; }
+  .card.sel { border: 2px solid #16365c; background: #eaf1f8; }
+  .card .name { font-size: 19px; font-weight: 700; }
+  .card .sub { font-size: 13px; color: #666; margin-top: 3px; }
+  .tag { display: inline-block; background: #6b4226; color: #fff; border-radius: 4px;
+    padding: 1px 7px; font-size: 12px; margin-left: 6px; vertical-align: 2px; }
+  #detail { flex: 1; background: #fff; border: 1px solid #ddd; border-radius: 12px;
+    padding: 16px 20px; min-height: 400px; }
+  .dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    flex-wrap: wrap; }
+  .dhead h2 { margin: 0; font-size: 30px; color: #16365c; }
+  .banner { background: #1f7ae0; color: #fff; font-size: 18px; font-weight: 700;
+    padding: 8px 18px; border-radius: 6px; white-space: nowrap; }
+  .tabs { margin: 12px 0; }
+  .tab { display: inline-block; padding: 8px 20px; margin-right: 8px; border-radius: 8px;
+    border: 1px solid #16365c; background: #fff; color: #16365c; cursor: pointer; font-size: 17px; }
+  .tab.on { background: #16365c; color: #fff; }
+  .sop { display: flex; gap: 18px; align-items: flex-start; }
+  .steps { flex: 1.25; }
+  .cups { flex: 1; text-align: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { background: #16365c; color: #fff; padding: 8px; text-align: left; }
+  td { border-bottom: 1px solid #e3e3e3; padding: 8px; vertical-align: top; }
+  .raw { margin-top: 14px; background: #faf7f2; border: 1px solid #e8ddcb; border-radius: 8px;
+    padding: 10px 14px; font-size: 15px; line-height: 1.7; white-space: pre-wrap; }
+  .notes { margin-top: 10px; font-size: 15px; color: #7a4a00; line-height: 1.7; }
+  #msg { display: none; padding: 12px 20px; font-size: 17px; background: #fbd9d3; color: #7a1d12; }
+  footer { max-width: 1500px; margin: 0 auto; padding: 0 16px 34px; color: #777;
+    font-size: 13px; line-height: 1.8; }
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    #list { flex: none; width: 100%; max-height: 300px; }
+    #detail { width: 100%; }
+    .sop { flex-direction: column; }
+    .steps, .cups { width: 100%; }
+    .dhead h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>吧台配方 · 查询</h1>
+  <div class="meta" id="meta">正在读取配方…</div>
+</header>
+<div id="msg"></div>
+<div class="wrap">
+  <input id="search" type="search" placeholder="搜索品名 / 拼音首字母 / 分类，如：拿铁、nt、生椰">
+  <div id="chips"></div>
+  <div class="layout">
+    <div id="list"></div>
+    <div id="detail"><p style="color:#888;font-size:17px">从左侧选择一杯配方查看分层图与步骤。</p></div>
+  </div>
+</div>
+<footer>
+  本站为个人学习、交流使用，配方为个人整理速记，仅供参考，实际操作请以门店最新标准为准；与任何品牌、企业、第三方机构无关。<br>
+  <span id="updated"></span> · <a href="admin.html">配方管理</a>
+</footer>
+<script>
+"use strict";
+/* FlowParser ported from the Android app (same parsing & colors). */
+var KIND_COLD=0, KIND_HOT=1, KIND_SPARKLING=2, KIND_PREP=3;
+var ACTIONS=["搅拌","搅匀","搅至","加热","蒸汽","捶","拍打","刨削","入杯","按键","浸泡","清洗","冷藏","常温","废弃","待确认","官方指引","全溶","摇","贴","转","泡","没过","戴手套","不隔夜","手泡","滤袋","奶油枪","气弹","冰沙杯","奶泡","冷水壶","份数盆","不锈钢","应产","闭店","预冷太久","去冰","去茶","去水","补茶","加水","下线","上线","中线","满杯","杯口","刻度","同","仅","不可","不支持","可选","含","配","另有","说法","直筒杯","U型","oz","C+"];
+function has(s){ for(var i=1;i<arguments.length;i++){ if(s.indexOf(arguments[i])>=0) return true; } return false; }
+function expandName(name){
+  var m={"奶":"牛奶","鲜奶":"牛奶","咖":"浓缩咖啡","茶":"茶汤","水":"直饮水","苏":"气泡水","巧":"巧克力","芒":"芒果","蓝":"蓝丝绒","绿咖":"绿咖啡","茉莉":"茉莉茶汤","红茶":"红茶汤","可奶盖":"可可奶盖","黑黄油":"黑糖黄油","粉":"可可粉"};
+  return m[name]||name;
+}
+function colorFor(n){
+  if(has(n,"蓝丝绒","椰蓝")) return "#9CC8E8";
+  if(has(n,"抹茶")) return "#7FA653";
+  if(has(n,"羽衣")) return "#6FA96B";
+  if(has(n,"黑芝麻")) return "#5A5550";
+  if(has(n,"巧克力","可可","黑巧","巧")) return "#6B4226";
+  if(has(n,"咖啡","浓缩","咖")) return "#4A2C17";
+  if(has(n,"草莓")) return "#F2A7BB";
+  if(has(n,"葡萄")) return "#9B7EB8";
+  if(has(n,"山楂")) return "#C94F42";
+  if(has(n,"桃")) return "#F4B8A0";
+  if(has(n,"芒果","芒")) return "#F5A623";
+  if(has(n,"橙","沃柑")) return "#F28C28";
+  if(has(n,"柚","柠檬","金桔")) return "#F2D16B";
+  if(has(n,"苹果")) return "#D9C96A";
+  if(has(n,"香蕉")) return "#F3DE9C";
+  if(has(n,"泰奶")) return "#E08A4C";
+  if(has(n,"红茶")) return "#B45F2D";
+  if(has(n,"茶")) return "#C98A3D";
+  if(has(n,"黑糖","粉圆","珍珠")) return "#7A4A2B";
+  if(has(n,"木薯","桃胶","银耳","晶条","晶球","燕窝","海石花","爆珠")) return "#E8DCC4";
+  if(has(n,"焦糖")) return "#C47B33";
+  if(has(n,"糖浆","糖")) return "#E3B34E";
+  if(has(n,"气泡","苏")) return "#BFE3F2";
+  if(has(n,"椰")) return "#F7F3E8";
+  if(has(n,"奶盖","奶油","芝士","咸法酪","咸芝士")) return "#FFFBF2";
+  if(has(n,"丝绒","黄油","奶酪","牛乳","燕麦","酸奶","乳酸菌","奶")) return "#F3E5C8";
+  if(has(n,"果汁","果肉","果蔬")) return "#F0A35E";
+  if(has(n,"冰")) return "#D6EEF8";
+  if(has(n,"水")) return "#E3F0F7";
+  return "#D8C7B0";
+}
+function isIceName(name){ return name==="冰"||name.indexOf("冰块")===0||/^冰\d/.test(name); }
+function isAction(t){ for(var i=0;i<ACTIONS.length;i++){ if(t.indexOf(ACTIONS[i])>=0) return true; } return false; }
+function firstNumber(a){ var m=/\d+(?:\.\d+)?/.exec(a); return m?parseFloat(m[0]):0; }
+function weightFor(name,amount,position){
+  if(position==="上"||position==="满") return 170;
+  if(position==="中") return 120;
+  if(position==="下"||position==="底") return 75;
+  var num=firstNumber(amount);
+  if(amount.indexOf("距杯口")>=0) return 150;
+  if(amount.indexOf("至")===0&&num>0) return Math.min(190,60+num*0.35);
+  if(num>0){
+    if(has(amount,"泵","勺","片","个")) return 26;
+    if(num<=5) return 30;
+    if(num<=30) return 42;
+    return Math.min(200,34+num*0.42);
+  }
+  if(has(name,"糖浆","糖","粉","片","刨")) return 26;
+  if(has(name,"奶盖","奶油")) return 40;
+  if(has(name,"咖啡","浓缩","咖")) return 58;
+  if(has(name,"冰")) return 95;
+  return 68;
+}
+function parseFlow(flow,layers,notes){
+  if(!flow) return;
+  var s=String(flow).trim();
+  if(!s||s==="—"||s==="-") return;
+  s=s.replace(/[（(]([^）)]*)[）)]/g,function(m,g){ var n=g.trim(); if(n) notes.push(n); return ""; });
+  var segments=s.split(/[；;｜|]/);
+  for(var i=0;i<segments.length;i++){
+    var seg=segments[i].trim(); if(!seg) continue;
+    var colon=Math.max(seg.indexOf("："),seg.indexOf(":"));
+    if(colon>0&&colon<=6){
+      var label=seg.substring(0,colon).trim();
+      if(!/\d/.test(label)){
+        if(label!=="热"&&label!=="气泡") notes.push(label);
+        seg=seg.substring(colon+1).trim();
+      }
+    }
+    var tokens=seg.split(/[+＋、，,·]/);
+    for(var j=0;j<tokens.length;j++) parseToken(tokens[j].trim(),layers,notes);
+  }
+}
+function parseToken(token,layers,notes){
+  if(!token) return;
+  var t=token.replace(/ /g,"").replace(/　/g,"");
+  t=t.replace(/(搅拌|搅)\d+圈$/,"").replace(/高温蒸汽$/,"");
+  if(!t) return;
+  if(/^\d{6,8}$/.test(t)||/^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*\s*(ml|mm|g)?$/.test(t)){ notes.push(token); return; }
+  if(t.indexOf("/")>0&&/.*\d[^/]*\/\d.*/.test(t)&&!/.*\d+\/\d+[^/]*/.test(t)){
+    var parts=t.split("/");
+    if(parts.length===2){ parseToken(parts[0],layers,notes); notes.push("或"+parts[1]); return; }
+  }
+  var name=t, amount="", position="", m;
+  m=/^(.*?)(距杯口|至杯口)(\d+(?:\/\d+)?\s*mm?)$/.exec(t);
+  if(m){ name=m[1]; amount="距杯口"+m[3]; }
+  else{
+    m=/^(.*?)至(\d+(?:\/\d+)?|上线|中线|下线|满杯|杯口|冰杯上线|冰杯100刻度)$/.exec(t);
+    if(m&&m[1].length>0){ name=m[1]; amount="至"+m[2]; }
+    else{
+      var tail=/^(.*?)(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*)\s*(ml|mm|g|泵|平勺|勺|片|个|D|oz)?$/.exec(t);
+      var head=/^(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*)\s*(ml|mm|g|泵|平勺|勺|片|个)?(.+)$/.exec(t);
+      if(tail&&tail[1].length>0&&!/\d$/.test(tail[1])){ name=tail[1]; amount=tail[2]+(tail[3]||""); }
+      else if(head&&head[3].length>0){ amount=head[1]+(head[2]||""); name=head[3]; }
+    }
+  }
+  if(name.length>=2){
+    var last=name.substring(name.length-1);
+    if("上下中满".indexOf(last)>=0){
+      position=last; name=name.substring(0,name.length-1);
+      if(!amount) amount=last==="上"?"至上线":last==="中"?"至中线":last==="满"?"至满杯":"打底";
+    }else if(last==="底"&&name.length>2){
+      position="底"; name=name.substring(0,name.length-1);
+      if(!amount) amount="打底";
+    }
+  }
+  name=name.replace(/^(先|后|再|加|入|至)/,"");
+  if(!name){ notes.push(token); return; }
+  if(isAction(name)&&!has(name,"奶盖","糖浆","茶汤","果汁")){ notes.push(token); return; }
+  if(has(name,"蒸汽","加热","搅拌","奶泡杯","按键")){ notes.push(token); return; }
+  var layer={name:expandName(name),amount:amount,position:position};
+  layer.weight=weightFor(layer.name,amount,position);
+  layer.color=colorFor(layer.name);
+  layer.ice=isIceName(layer.name);
+  layer.foam=has(layer.name,"奶盖","奶油","云顶");
+  layers.push(layer);
+}
+function bannerFor(kind,flow,altFlow){
+  var all=(flow||"")+" "+(altFlow||"");
+  if(kind===KIND_HOT) return has(all,"配粗吸管")?"配粗吸管＋叉勺":"出品无需配吸管";
+  if(kind===KIND_PREP) return "";
+  if(has(all,"配高钾吸管")) return "出品配高钾吸管";
+  if(has(all,"配粗吸管")) return "出品配粗吸管＋叉勺";
+  if(has(flow||"","无需吸管","不配吸管")) return "出品无需配吸管";
+  if(has(all,"不可少冰去冰","不支持少冰去冰","不可去冰/少冰","不可去冰","不可少冰")) return "不可少冰去冰 · 配单支吸管";
+  if(has(all,"只做冰","仅冰")) return "只做冰饮 · 配单支吸管";
+  return "出品配单支吸管通用";
+}
+function usableFlow(f){ return f&&String(f).trim()&&String(f).trim()!=="—"&&String(f).trim()!=="-"; }
+function variantsOf(r){
+  var out=[], prep=r.category==="预制";
+  if(usableFlow(r.coldFlow)||!usableFlow(r.altFlow)){
+    var v={flow:r.coldFlow||"",layers:[],notes:[]};
+    if(prep){ v.label="预制"; v.kind=KIND_PREP; }
+    else if(has(v.flow,"气泡")&&!has(v.flow,"咖")){ v.label="气泡版"; v.kind=KIND_SPARKLING; }
+    else{ v.label="冰饮"; v.kind=KIND_COLD; }
+    parseFlow(v.flow,v.layers,v.notes);
+    v.banner=bannerFor(v.kind,v.flow,r.altFlow);
+    out.push(v);
+  }
+  if(usableFlow(r.altFlow)&&!prep){
+    var alt={flow:r.altFlow,layers:[],notes:[]};
+    if(r.altLabel==="热饮"){ alt.label="热饮"; alt.kind=KIND_HOT; }
+    else if(r.altLabel==="气泡版"){ alt.label="气泡版"; alt.kind=KIND_SPARKLING; }
+    else{ alt.label=r.altLabel||"备注"; alt.kind=KIND_COLD; }
+    parseFlow(alt.flow,alt.layers,alt.notes);
+    if(alt.layers.length>=2||!out.length){ alt.banner=bannerFor(alt.kind,alt.flow,r.coldFlow); out.push(alt); }
+    else if(out.length) out[0].notes.push(alt.flow);
+  }
+  return out;
+}
+function tagsOf(r){
+  if(r.category==="预制") return "预制";
+  var parts=[];
+  if(usableFlow(r.coldFlow)) parts.push("冰");
+  if(r.altLabel==="热饮"&&usableFlow(r.altFlow)) parts.push("热");
+  if(r.altLabel==="气泡版"||has(r.coldFlow||"","气泡")) parts.push("气泡");
+  return parts.join(" · ");
+}
+function smallCupLabel(k){ return k===KIND_HOT?"16oz热饮杯":k===KIND_PREP?"预制容器":"16oz冰杯"; }
+function largeCupLabel(k){ return k===KIND_HOT?"20oz双层纸杯":k===KIND_PREP?"":"24oz冰杯"; }
+function splitAmount(amount){
+  if(!amount) return null;
+  var m=/^(.*?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(.*)$/.exec(amount);
+  if(!m) return null;
+  if(parseFloat(m[2])<10&&parseFloat(m[3])<10) return null;
+  return [m[1]+m[2]+m[4], m[1]+m[3]+m[4]];
+}
+function amountForSize(layer,size){ var s=splitAmount(layer.amount); return s?s[size?1:0]:layer.amount; }
+function tipFor(layer,notes){
+  if(has(layer.name,"浓缩咖啡","咖啡")) return "按标签提示";
+  if(layer.amount.indexOf("距杯口")>=0) return "加至"+layer.amount;
+  if(layer.position==="上") return "加至上线";
+  if(layer.position==="中") return "加至中线";
+  if(layer.position==="满") return "加至满杯";
+  if(has(layer.name,"糖浆","糖")){ for(var i=0;i<notes.length;i++) if(notes[i].indexOf("泵")>=0) return notes[i]; }
+  return "";
+}
+function stepsOf(v){
+  var steps=[];
+  v.layers.forEach(function(layer){
+    var st={title:"加入"+layer.name,tip:tipFor(layer,v.notes)};
+    var split=splitAmount(layer.amount);
+    if(split){ st.small=split[0]; st.large=split[1]; st.merged=false; }
+    else{ st.small=layer.amount; st.large=layer.amount; st.merged=true; }
+    if(has(layer.name,"糖浆","糖")&&!layer.amount){
+      for(var i=0;i<v.notes.length;i++) if(v.notes[i].indexOf("泵")>=0){ st.small=v.notes[i]; st.large=v.notes[i]; st.merged=true; break; }
+    }
+    steps.push(st);
+  });
+  v.notes.forEach(function(note){
+    if(has(note,"搅拌","搅","蒸汽","加热","淋","捶","拍打","刨"))
+      steps.push({title:note.length>8?note.substring(0,8):note,small:"",large:"",merged:true,tip:note});
+  });
+  if(v.kind!==KIND_PREP){
+    var pack={title:"包装",merged:true};
+    if(v.kind===KIND_HOT){ pack.small="盖热饮杯盖"; pack.tip="出品无需配吸管"; }
+    else{ pack.small="盖冰杯平盖"; pack.tip=v.banner||"配单支吸管"; }
+    pack.large=pack.small; steps.push(pack);
+  }
+  return steps;
+}
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function darkText(hex){
+  var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);
+  return (r*0.299+g*0.587+b*0.114)>150;
+}
+/* Layered cup diagram as SVG. Layers are pour order (bottom first). */
+function cupSvg(v,sizeIndex,cupLabel){
+  var W=340,H=300,topY=46,botY=262,topL=34,topR=150,botL=52,botR=132;
+  var layers=v.layers, total=0,i;
+  for(i=0;i<layers.length;i++) total+=layers[i].weight;
+  if(!total) total=1;
+  var uid="c"+Math.random().toString(36).substr(2,8);
+  function xAt(y,side){ var t=(y-topY)/(botY-topY); return side? topR+(botR-topR)*t : topL+(botL-topL)*t; }
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:340px" role="img" aria-label="'+esc(cupLabel)+'分层图">';
+  s+='<defs><clipPath id="'+uid+'"><polygon points="'+topL+','+topY+' '+topR+','+topY+' '+botR+','+botY+' '+botL+','+botY+'"/></clipPath></defs>';
+  if(v.kind===KIND_HOT){
+    s+='<path d="M70 30 q4 -10 0 -18 M96 30 q4 -10 0 -18" stroke="#bbb" fill="none" stroke-width="3" stroke-linecap="round"/>';
+    s+='<rect x="28" y="34" width="128" height="14" rx="5" fill="#e8e2d8" stroke="#c9c0ae"/>';
+  }else if(v.kind!==KIND_PREP){
+    s+='<line x1="112" y1="8" x2="96" y2="70" stroke="#1f7ae0" stroke-width="7" stroke-linecap="round"/>';
+    s+='<rect x="28" y="38" width="128" height="10" rx="4" fill="#dfe9f2" stroke="#b9cbdd"/>';
+  }
+  s+='<g clip-path="url(#'+uid+')">';
+  s+='<rect x="'+topL+'" y="'+topY+'" width="'+(topR-topL)+'" height="'+(botY-topY)+'" fill="#fdfbf7"/>';
+  var y=botY, spans=[];
+  for(i=0;i<layers.length;i++){
+    var h=(botY-topY-8)*layers[i].weight/total;
+    var y2=y-h; spans.push({layer:layers[i],y1:y2,y2:y,mid:(y+y2)/2});
+    s+='<rect x="'+topL+'" y="'+y2+'" width="'+(topR-topL)+'" height="'+h+'" fill="'+layers[i].color+'"/>';
+    if(layers[i].ice){
+      for(var k=0;k<7;k++){
+        var ix=topL+12+(k%3)*34, iy=y2+6+Math.floor(k/3)*Math.max(14,h/3);
+        if(iy<y-8) s+='<rect x="'+ix+'" y="'+iy+'" width="20" height="15" rx="4" fill="#ffffff" opacity="0.75" stroke="#a9cfe4" transform="rotate('+(k*17%30-15)+' '+(ix+10)+' '+(iy+7)+')"/>';
+      }
+    }
+    if(v.kind===KIND_SPARKLING&&has(layers[i].name,"气泡","水")){
+      for(var b2=0;b2<8;b2++) s+='<circle cx="'+(topL+16+(b2*29)%90)+'" cy="'+(y2+8+(b2*13)%Math.max(10,h-12))+'" r="3" fill="#fff" opacity="0.8"/>';
+    }
+    y=y2;
+  }
+  if(v.kind===KIND_HOT)
+    s+='<polygon points="'+topL+','+topY+' '+(topL+34)+','+topY+' '+(botL+26)+','+botY+' '+botL+','+botY+'" fill="#16365c" opacity="0.92"/>';
+  s+='</g>';
+  s+='<polygon points="'+topL+','+topY+' '+topR+','+topY+' '+botR+','+botY+' '+botL+','+botY+'" fill="none" stroke="#9aa5b1" stroke-width="2"/>';
+  spans.forEach(function(sp){
+    var L=sp.layer, tx=(xAt(sp.mid,0)+xAt(sp.mid,1))/2+ (v.kind===KIND_HOT?14:0);
+    var fill=darkText(L.color)?"#333":"#fff";
+    if(sp.y2-sp.y1>=15)
+      s+='<text x="'+tx+'" y="'+(sp.mid+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+fill+'">'+esc(L.name)+'</text>';
+    var amt=amountForSize(L,sizeIndex);
+    if(amt){
+      var lx=xAt(sp.mid,1);
+      s+='<line x1="'+lx+'" y1="'+sp.mid+'" x2="176" y2="'+sp.mid+'" stroke="#16365c" stroke-width="1.5"/>';
+      s+='<circle cx="'+lx+'" cy="'+sp.mid+'" r="3" fill="#16365c"/>';
+      var bw=Math.max(56,amt.length*15+18);
+      s+='<rect x="176" y="'+(sp.mid-14)+'" width="'+bw+'" height="28" rx="14" fill="#fff" stroke="#16365c" stroke-width="1.5"/>';
+      s+='<text x="'+(176+bw/2)+'" y="'+(sp.mid+5)+'" text-anchor="middle" font-size="14" fill="#16365c">'+esc(amt)+'</text>';
+    }
+  });
+  s+='<text x="92" y="'+(botY+24)+'" text-anchor="middle" font-size="15" fill="#555">'+esc(cupLabel)+'</text>';
+  s+='</svg>';
+  return s;
+}
+var DATA=null, RECIPES=[], curCat="全部", curId=null, curVariant=0;
+function $(id){ return document.getElementById(id); }
+function showErr(t){ var m=$("msg"); m.style.display="block"; m.textContent=t; }
+function categories(){
+  var seen={}, out=["全部"];
+  RECIPES.forEach(function(r){ if(r.category&&!seen[r.category]){ seen[r.category]=1; out.push(r.category); } });
+  return out;
+}
+function renderChips(){
+  $("chips").innerHTML=categories().map(function(c){
+    return '<span class="chip'+(c===curCat?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</span>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(el){
+    el.onclick=function(){ curCat=el.getAttribute("data-cat"); renderChips(); renderList(); };
+  });
+}
+function match(r,q){
+  if(curCat!=="全部"&&r.category!==curCat) return false;
+  if(!q) return true;
+  q=q.toLowerCase();
+  return (r.name||"").toLowerCase().indexOf(q)>=0
+    ||(r.pinyinInitials||"").toLowerCase().indexOf(q)>=0
+    ||(r.category||"").indexOf(q)>=0
+    ||(r.coldFlow||"").indexOf(q)>=0||(r.altFlow||"").indexOf(q)>=0;
+}
+function renderList(){
+  var q=$("search").value.trim();
+  var list=RECIPES.filter(function(r){ return match(r,q); });
+  $("list").innerHTML=list.length?list.map(function(r){
+    var tag=tagsOf(r);
+    return '<div class="card'+(r.id===curId?" sel":"")+'" data-id="'+esc(r.id)+'">'
+      +'<div class="name">'+esc(r.name)+(tag?'<span class="tag">'+esc(tag)+'</span>':"")+'</div>'
+      +'<div class="sub">'+esc(r.category||"")+'</div></div>';
+  }).join(""):'<p style="color:#888">没有匹配的配方。</p>';
+  Array.prototype.forEach.call(document.querySelectorAll(".card"),function(el){
+    el.onclick=function(){ curId=el.getAttribute("data-id"); curVariant=0; renderList(); renderDetail(); };
+  });
+}
+function renderDetail(){
+  var r=null;
+  RECIPES.forEach(function(x){ if(x.id===curId) r=x; });
+  if(!r) return;
+  var variants=variantsOf(r);
+  if(curVariant>=variants.length) curVariant=0;
+  var v=variants[curVariant];
+  var html='<div class="dhead"><h2>'+esc(r.name)+'</h2>'
+    +(v.banner?'<div class="banner">'+esc(v.banner)+'</div>':"")+'</div>';
+  html+='<div style="color:#666;margin-top:4px">'+esc(r.category||"")+'</div>';
+  if(variants.length>1){
+    html+='<div class="tabs">'+variants.map(function(x,i){
+      return '<span class="tab'+(i===curVariant?" on":"")+'" data-v="'+i+'">'+esc(x.label)+'</span>';
+    }).join("")+'</div>';
+  }
+  var steps=stepsOf(v);
+  var large=largeCupLabel(v.kind);
+  html+='<div class="sop"><div class="steps"><table><tr><th>步骤</th><th>'+esc(smallCupLabel(v.kind))+'</th>'
+    +(large?'<th>'+esc(large)+'</th>':"")+'<th>操作要点</th></tr>';
+  steps.forEach(function(st,i){
+    html+='<tr><td>'+(i+1)+'. '+esc(st.title)+'</td>';
+    if(large&&st.merged) html+='<td colspan="2">'+esc(st.small)+'</td>';
+    else html+='<td>'+esc(st.small)+'</td>'+(large?'<td>'+esc(st.large)+'</td>':"");
+    html+='<td>'+esc(st.tip)+'</td></tr>';
+  });
+  html+='</table></div><div class="cups">';
+  if(v.layers.length){
+    html+=cupSvg(v,0,smallCupLabel(v.kind));
+    if(large) html+=cupSvg(v,1,large);
+  }else html+='<p style="color:#888">该配方暂无分层图，请看下方流程原文。</p>';
+  html+='</div></div>';
+  if(v.notes.length) html+='<div class="notes">注意：'+esc(v.notes.join("；"))+'</div>';
+  html+='<div class="raw">流程原文（'+esc(v.label)+'）：'+esc(v.flow||"—")+'</div>';
+  $("detail").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(el){
+    el.onclick=function(){ curVariant=parseInt(el.getAttribute("data-v"),10); renderDetail(); };
+  });
+}
+function load(){
+  fetch("recipes.json",{cache:"no-cache"}).then(function(res){
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    return res.json();
+  }).then(function(d){
+    DATA=d; RECIPES=d.recipes||[];
+    $("meta").textContent="共 "+RECIPES.length+" 条配方 · 版本 "+(d.version||"");
+    $("updated").textContent="最后更新于："+(d.updatedAt||"");
+    renderChips(); renderList();
+    if(RECIPES.length){ curId=RECIPES[0].id; renderList(); renderDetail(); }
+  }).catch(function(e){
+    showErr("配方读取失败（"+e.message+"），请检查网络后刷新页面。");
+    $("meta").textContent="配方读取失败";
+  });
+}
+$("search").addEventListener("input",renderList);
+load();
+</script>
+</body>
+</html>

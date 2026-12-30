@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吧台配方 · 配方管理</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: sans-serif; margin: 0; background: #f6f3ef; color: #222; }
+  header { background: #2f4f43; color: #fff; padding: 14px 20px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header .meta { font-size: 14px; opacity: .9; margin-top: 4px; }
+  .wrap { padding: 16px 20px 40px; max-width: 1180px; margin: 0 auto; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px; }
+  .panel h2 { margin: 0 0 10px; font-size: 19px; color: #2f4f43; }
+  button { font-size: 16px; padding: 8px 16px; margin: 0 8px 8px 0; cursor: pointer;
+    border: 1px solid #2f4f43; background: #fff; border-radius: 8px; }
+  button.primary { background: #2f4f43; color: #fff; }
+  button.danger { border-color: #a33; color: #a33; }
+  input[type=text], input[type=password], input[type=search], textarea, select {
+    font-size: 16px; padding: 8px 10px; border: 1px solid #bbb; border-radius: 8px;
+    width: 100%; }
+  textarea { min-height: 64px; }
+  label { display: block; font-size: 14px; color: #555; margin: 10px 0 4px; }
+  .row { overflow: hidden; }
+  .col { float: left; width: 49%; }
+  .col + .col { margin-left: 2%; }
+  #msg { display: none; padding: 10px 20px; font-size: 16px; }
+  #msg.ok { display: block; background: #dff0e2; color: #14532d; }
+  #msg.err { display: block; background: #fbd9d3; color: #7a1d12; }
+  #msg.warn { display: block; background: #fde9c8; color: #6b4a00; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { border-bottom: 1px solid #e3e3e3; padding: 7px 8px; text-align: left;
+    vertical-align: top; }
+  tr.sel td { background: #eef5f1; }
+  td button { font-size: 14px; padding: 3px 10px; margin: 0 4px 0 0; }
+  .small { font-size: 14px; color: #666; line-height: 1.6; }
+  code { background: #f0f0f0; padding: 0 .3em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>配方管理（自有网站）</h1>
+  <div class="meta" id="meta">正在读取当前配方…</div>
+</header>
+<div id="msg"></div>
+<div class="wrap">
+<div class="panel"><h2>发布说明（公开网站）</h2><p class="small">在本页改完配方并导出 <code>recipes.json</code> 后，网站不会自动更新：需要把导出的文件更新到 GitHub 公开仓库 <code>luckily</code> 根目录（找 mius 推送，或自己在 GitHub 网页上传覆盖同名文件），等 GitHub Pages 重新部署（通常 1-2 分钟）后，网站与 App 同步才会生效。注意：这是公开网站，配方任何人可见。</p></div>
+
+  <div class="panel">
+    <h2>1. 导入 / 备份</h2>
+    <p class="small">可导入 <code>recipes.json</code>（结构化格式）或旧版六列行格式
+      （<code>{"rows":[[分类,品名,标签,冰饮流程,热饮流程,拼音首字母],…]}</code>
+      或裸数组）。导入后先在本页编辑，发布前会与导入时的版本核对增删改。</p>
+    <input type="file" id="fileInput" accept=".json,application/json">
+    <div style="margin-top:10px">
+      <button type="button" id="reloadBtn">重新读取网站 recipes.json</button>
+      <button type="button" id="backupBtn">导出备份（当前草稿）</button>
+      <button type="button" id="clearDraftBtn" class="danger">清除本机草稿</button>
+    </div>
+    <p class="small" id="draftInfo"></p>
+  </div>
+
+  <div class="panel">
+    <h2>2. 编辑配方</h2>
+    <input type="search" id="q" placeholder="搜索品名 / 拼音首字母 / 分类">
+    <div style="max-height:340px;overflow:auto;margin-top:10px">
+      <table><thead><tr><th>分类</th><th>品名</th><th>标签</th><th>拼音</th><th>操作</th></tr></thead>
+      <tbody id="tbody"></tbody></table>
+    </div>
+    <div style="margin-top:10px">
+      <button type="button" id="addBtn" class="primary">新增配方</button>
+    </div>
+    <div id="editor" style="display:none">
+      <div class="row">
+        <div class="col"><label>分类</label><input type="text" id="f_category"></div>
+        <div class="col"><label>品名（必填）</label><input type="text" id="f_name"></div>
+      </div>
+      <div class="row">
+        <div class="col"><label>标签（如 热饮 / 气泡版 / 备注 / 预制）</label>
+          <input type="text" id="f_altLabel"></div>
+        <div class="col"><label>拼音首字母（如 synt，留空可手填）</label>
+          <input type="text" id="f_pinyin"></div>
+      </div>
+      <label>冰饮流程</label><textarea id="f_coldFlow"></textarea>
+      <label>热饮 / 气泡 / 备注流程</label><textarea id="f_altFlow"></textarea>
+      <p class="small">结构化导入的原料/步骤/规格等其它字段会原样保留，不在此编辑。</p>
+      <button type="button" id="saveBtn" class="primary">保存到草稿</button>
+      <button type="button" id="cancelBtn">取消</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>3. 发布更新</h2>
+    <p class="small" id="diffInfo">尚未核对。</p>
+    <p class="small"><b>静态部署发布方式：</b>点“生成 recipes.json 并下载”，
+      把下载的文件放到网站目录覆盖旧 <code>recipes.json</code>，门店 App
+      下次检查更新时就会同步。版本号会自动递增（日期式），请勿手动改小。</p>
+    <button type="button" id="publishDownloadBtn" class="primary">核对并生成 recipes.json 下载</button>
+    <hr>
+    <p class="small"><b>自托管服务器发布方式：</b>若本站由 <code>server.mjs</code>
+      运行，填入管理员密码后可直接发布到服务器（密码只保存在本页会话里，
+      不写进任何文件）；发布会自动备份上一份，可回滚。</p>
+    <label>管理员密码（仅服务器模式）</label>
+    <input type="password" id="adminPassword" autocomplete="current-password">
+    <div style="margin-top:10px">
+      <button type="button" id="publishServerBtn" class="primary">核对并发布到服务器</button>
+      <button type="button" id="rollbackBtn">回滚到上一份</button>
+      <button type="button" id="statusBtn">查看服务器状态</button>
+    </div>
+    <p class="small" id="serverInfo"></p>
+  </div>
+
+  <p class="small">本站代码与数据完全归你所有，可部署到任何静态托管或自有服务器，
+    不依赖 ChatGPT、cofcha 或任何第三方平台。吧台查询页：<a href="index.html">index.html</a>。</p>
+</div>
+
+<script>
+"use strict";
+/* Local recipe editor. Drafts live in this browser's localStorage;
+   publishing produces a versioned recipes.json (download for static
+   hosting, or POST to server.mjs when self-hosted). ES5 + XHR only. */
+var DRAFT_KEY = "barrecipe.admin.draft.v1";
+var BASE_KEY = "barrecipe.admin.base.v1";
+var recipes = [];        // working copy (objects)
+var base = null;         // {version, recipes:[...]} as imported/loaded
+var baseVersion = "";
+var editingIndex = -1;   // -1 = adding new
+
+function el(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function normalize(s) {
+  return String(s == null ? "" : s).toLowerCase().replace(/[\s　]+/g, "");
+}
+function msg(kind, text) {
+  var m = el("msg");
+  m.className = kind || "";
+  m.textContent = text || "";
+  m.style.display = text ? "block" : "none";
+}
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function rowToRecipe(row) {
+  var pinyin = String(row[5] || "");
+  var sp = pinyin.lastIndexOf(" ");
+  return {
+    category: row[0] || "未分类", name: row[1] || "", altLabel: row[2] || "",
+    coldFlow: row[3] || "", altFlow: row[4] || "",
+    pinyinInitials: sp >= 0 ? pinyin.substring(sp + 1) : pinyin
+  };
+}
+function parseData(json) {
+  var out = [], i;
+  if (!json || typeof json !== "object") { throw new Error("不是 JSON 对象"); }
+  if (json.length != null && !json.recipes && !json.rows) {
+    json = { version: "imported-rows", rows: json };
+  }
+  if (json.recipes && json.recipes.length != null) {
+    for (i = 0; i < json.recipes.length; i++) {
+      if (json.recipes[i] && json.recipes[i].name) { out.push(clone(json.recipes[i])); }
+    }
+  } else if (json.rows && json.rows.length != null) {
+    for (i = 0; i < json.rows.length; i++) {
+      if (json.rows[i] && json.rows[i][1]) { out.push(rowToRecipe(json.rows[i])); }
+    }
+  }
+  if (!out.length) { throw new Error("没有读到任何配方"); }
+  return { version: json.version || "", updatedAt: json.updatedAt || "",
+           isExample: !!json.isExample, recipes: out };
+}
+
+function keyOf(r) { return (r.category || "未分类") + "" + (r.name || ""); }
+function fingerprint(r) {
+  return [r.altLabel || "", r.coldFlow || "", r.altFlow || "",
+          r.pinyinInitials || "", JSON.stringify(r.ingredients || []),
+          JSON.stringify(r.steps || [])].join("");
+}
+function diffCounts() {
+  if (!base) { return null; }
+  var mine = {}, theirs = {}, i, k;
+  for (i = 0; i < base.recipes.length; i++) { mine[keyOf(base.recipes[i])] = fingerprint(base.recipes[i]); }
+  for (i = 0; i < recipes.length; i++) { theirs[keyOf(recipes[i])] = fingerprint(recipes[i]); }
+  var added = 0, removed = 0, changed = 0;
+  for (k in theirs) {
+    if (!(k in mine)) { added++; }
+    else if (mine[k] !== theirs[k]) { changed++; }
+  }
+  for (k in mine) { if (!(k in theirs)) { removed++; } }
+  return { added: added, removed: removed, changed: changed };
+}
+function refreshDiff() {
+  var d = diffCounts();
+  el("diffInfo").textContent = d
+    ? "与导入/读取时的版本（" + (baseVersion || "未知") + "）相比：新增 " + d.added +
+      " 条、删除 " + d.removed + " 条、修改 " + d.changed + " 条；当前共 " +
+      recipes.length + " 条。"
+    : "当前共 " + recipes.length + " 条（无基准版本，发布时请人工核对）。";
+  el("meta").textContent = "当前草稿 " + recipes.length + " 条 · 基准版本 " +
+    (baseVersion || "未知");
+}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(recipes));
+    localStorage.setItem(BASE_KEY, JSON.stringify(
+      { version: baseVersion, recipes: base ? base.recipes : [] }));
+    el("draftInfo").textContent = "草稿已自动保存到本浏览器（" +
+      new Date().toLocaleString() + "），关掉页面也不会丢；换电脑不会同步。";
+  } catch (e) {
+    el("draftInfo").textContent = "草稿保存失败：" + e.message;
+  }
+  refreshDiff();
+}
+
+function renderTable() {
+  var q = normalize(el("q").value), html = "", i, r;
+  for (i = 0; i < recipes.length; i++) {
+    r = recipes[i];
+    if (q && normalize(r.name).indexOf(q) < 0 &&
+        normalize(r.pinyinInitials).indexOf(q) < 0 &&
+        normalize(r.category).indexOf(q) < 0) { continue; }
+    html += '<tr' + (i === editingIndex ? ' class="sel"' : "") + "><td>" +
+      esc(r.category || "未分类") + "</td><td>" + esc(r.name) + "</td><td>" +
+      esc(r.altLabel || "") + "</td><td>" + esc(r.pinyinInitials || "") +
+      '</td><td><button type="button" data-act="edit" data-i="' + i + '">编辑</button>' +
+      '<button type="button" data-act="copy" data-i="' + i + '">复制</button>' +
+      '<button type="button" data-act="del" data-i="' + i + '">删除</button></td></tr>';
+  }
+  el("tbody").innerHTML = html || '<tr><td colspan="5">暂无配方，先导入或新增。</td></tr>';
+  var btns = el("tbody").getElementsByTagName("button");
+  for (i = 0; i < btns.length; i++) {
+    btns[i].onclick = (function (btn) {
+      return function () {
+        var idx = parseInt(btn.getAttribute("data-i"), 10);
+        var act = btn.getAttribute("data-act");
+        if (act === "edit") { openEditor(idx); }
+        if (act === "copy") {
+          var c = clone(recipes[idx]);
+          c.name = c.name + "（副本）";
+          delete c.id;
+          recipes.splice(idx + 1, 0, c);
+          saveDraft(); renderTable();
+          msg("ok", "已复制一条，请改名后保存发布。");
+        }
+        if (act === "del") {
+          if (confirm("删除「" + recipes[idx].name + "」？发布后各门店会同步删除。")) {
+            recipes.splice(idx, 1);
+            if (editingIndex === idx) { closeEditor(); }
+            saveDraft(); renderTable();
+          }
+        }
+      };
+    })(btns[i]);
+  }
+  refreshDiff();
+}
+
+function openEditor(idx) {
+  editingIndex = idx;
+  var r = idx >= 0 ? recipes[idx] : {};
+  el("f_category").value = r.category || "";
+  el("f_name").value = r.name || "";
+  el("f_altLabel").value = r.altLabel || "";
+  el("f_pinyin").value = r.pinyinInitials || "";
+  el("f_coldFlow").value = r.coldFlow || "";
+  el("f_altFlow").value = r.altFlow || "";
+  el("editor").style.display = "block";
+  renderTable();
+}
+function closeEditor() {
+  editingIndex = -1;
+  el("editor").style.display = "none";
+  renderTable();
+}
+
+function nextVersion(oldVersion) {
+  var now = new Date();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var today = now.getFullYear() + "." + pad(now.getMonth() + 1) + "." + pad(now.getDate());
+  var m = /^(\d{4}\.\d{2}\.\d{2})\.(\d+)$/.exec(oldVersion || "");
+  if (m && m[1] === today) { return today + "." + (parseInt(m[2], 10) + 1); }
+  if (m && m[1] > today) { return m[1] + "." + (parseInt(m[2], 10) + 1); }
+  return today + ".1";
+}
+function nowText() {
+  var now = new Date();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+    " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+}
+function buildPublishData() {
+  if (!recipes.length) { throw new Error("配方为空，不能发布"); }
+  var i;
+  for (i = 0; i < recipes.length; i++) {
+    if (!recipes[i].name) { throw new Error("第 " + (i + 1) + " 条缺少品名"); }
+  }
+  return {
+    version: nextVersion(baseVersion),
+    updatedAt: nowText(),
+    note: "由自有网站配方管理页发布",
+    recipes: clone(recipes)
+  };
+}
+function confirmPublish(data) {
+  var d = diffCounts();
+  var text = "发布版本 " + data.version + "，共 " + data.recipes.length + " 条。";
+  if (d) {
+    text += "\n新增 " + d.added + "、删除 " + d.removed + "、修改 " + d.changed + "。";
+  }
+  text += "\n确认发布？各门店下次检查更新时会同步。";
+  return confirm(text);
+}
+function download(filename, text) {
+  var blob = new Blob([text], { type: "application/json;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+
+function xhr(method, url, body, password, done) {
+  var req = new XMLHttpRequest();
+  req.open(method, url, true);
+  if (body != null) { req.setRequestHeader("Content-Type", "application/json"); }
+  if (password) { req.setRequestHeader("X-Admin-Password", password); }
+  req.onreadystatechange = function () {
+    if (req.readyState === 4) { done(req.status, req.responseText); }
+  };
+  req.onerror = function () { done(0, ""); };
+  req.send(body);
+}
+
+function loadFromSite() {
+  xhr("GET", "recipes.json?t=" + new Date().getTime(), null, null,
+    function (status, text) {
+      if (status >= 200 && status < 300) {
+        try {
+          var data = parseData(JSON.parse(text));
+          recipes = clone(data.recipes);
+          base = data;
+          baseVersion = data.version;
+          closeEditor();
+          saveDraft(); renderTable();
+          msg(data.isExample ? "warn" : "ok",
+            data.isExample
+              ? "已读取网站示例数据（" + recipes.length + " 条）。导入真实配方后发布即可替换。"
+              : "已读取网站配方 " + recipes.length + " 条，版本 " + baseVersion + "。");
+          return;
+        } catch (e) {
+          msg("err", "网站 recipes.json 解析失败：" + e.message);
+          return;
+        }
+      }
+      msg("warn", "未能读取网站 recipes.json（状态 " + status +
+        "）。可先导入本地配方文件编辑。");
+      renderTable();
+    });
+}
+
+el("fileInput").onchange = function () {
+  var file = el("fileInput").files[0];
+  if (!file) { return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    try {
+      var data = parseData(JSON.parse(String(reader.result)));
+      recipes = clone(data.recipes);
+      base = data;
+      baseVersion = data.version;
+      closeEditor();
+      saveDraft(); renderTable();
+      msg("ok", "导入成功：" + recipes.length + " 条，版本 " +
+        (baseVersion || "未知") + "。编辑后在下方发布。");
+    } catch (e) {
+      msg("err", "导入失败：" + e.message);
+    }
+  };
+  reader.readAsText(file);
+};
+el("reloadBtn").onclick = function () {
+  if (confirm("重新读取网站配方会覆盖当前草稿，确定？")) { loadFromSite(); }
+};
+el("backupBtn").onclick = function () {
+  download("recipes-backup-" + nowText().replace(/[: ]/g, "-") + ".json",
+    JSON.stringify({ version: baseVersion, updatedAt: nowText(), recipes: recipes }, null, 2));
+};
+el("clearDraftBtn").onclick = function () {
+  if (!confirm("清除本浏览器保存的草稿？")) { return; }
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+    localStorage.removeItem(BASE_KEY);
+  } catch (e) {}
+  loadFromSite();
+};
+el("q").oninput = renderTable;
+el("addBtn").onclick = function () { openEditor(-1); };
+el("cancelBtn").onclick = closeEditor;
+el("saveBtn").onclick = function () {
+  var name = el("f_name").value.replace(/^\s+|\s+$/g, "");
+  if (!name) { msg("err", "品名必填。"); return; }
+  var r = editingIndex >= 0 ? recipes[editingIndex] : {};
+  r.category = el("f_category").value.replace(/^\s+|\s+$/g, "") || "未分类";
+  r.name = name;
+  r.altLabel = el("f_altLabel").value.replace(/^\s+|\s+$/g, "");
+  r.pinyinInitials = el("f_pinyin").value.replace(/\s+/g, "").toLowerCase();
+  r.coldFlow = el("f_coldFlow").value;
+  r.altFlow = el("f_altFlow").value;
+  if (editingIndex < 0) { recipes.push(r); }
+  closeEditor();
+  saveDraft(); renderTable();
+  msg("ok", "已保存到草稿，发布后各门店才会同步。");
+};
+
+el("publishDownloadBtn").onclick = function () {
+  try {
+    var data = buildPublishData();
+    if (!confirmPublish(data)) { return; }
+    download("recipes.json", JSON.stringify(data, null, 2));
+    base = data;
+    baseVersion = data.version;
+    saveDraft(); renderTable();
+    msg("ok", "已生成 recipes.json（版本 " + data.version +
+      "）。请把下载的文件放到网站目录覆盖旧文件，完成发布。");
+  } catch (e) { msg("err", e.message); }
+};
+el("publishServerBtn").onclick = function () {
+  var password = el("adminPassword").value;
+  if (!password) { msg("err", "请先填管理员密码（服务器模式）。"); return; }
+  var data;
+  try { data = buildPublishData(); } catch (e) { msg("err", e.message); return; }
+  if (!confirmPublish(data)) { return; }
+  xhr("POST", "api/publish", JSON.stringify(data), password,
+    function (status, text) {
+      if (status >= 200 && status < 300) {
+        base = data;
+        baseVersion = data.version;
+        saveDraft(); renderTable();
+        msg("ok", "已发布到服务器，版本 " + data.version +
+          "。上一份已自动备份，可回滚。");
+      } else {
+        msg("err", "发布失败（状态 " + status + "）：" + text +
+          "。静态托管没有服务器接口时，请用上面的下载发布方式。");
+      }
+    });
+};
+el("rollbackBtn").onclick = function () {
+  var password = el("adminPassword").value;
+  if (!password) { msg("err", "请先填管理员密码（服务器模式）。"); return; }
+  if (!confirm("回滚到服务器上一份配方？当前发布版本会被备份保留。")) { return; }
+  xhr("POST", "api/rollback", "{}", password, function (status, text) {
+    if (status >= 200 && status < 300) {
+      msg("ok", "已回滚。正在重新读取网站配方…");
+      loadFromSite();
+    } else {
+      msg("err", "回滚失败（状态 " + status + "）：" + text);
+    }
+  });
+};
+el("statusBtn").onclick = function () {
+  xhr("GET", "api/status", null, null, function (status, text) {
+    el("serverInfo").textContent = status >= 200 && status < 300
+      ? "服务器状态：" + text
+      : "未检测到自托管服务器接口（状态 " + status + "），当前可能是静态托管，请用下载发布。";
+  });
+};
+
+/* Restore draft if present, otherwise read the site's recipes.json. */
+(function init() {
+  var draft = null, savedBase = null;
+  try {
+    draft = localStorage.getItem(DRAFT_KEY);
+    savedBase = localStorage.getItem(BASE_KEY);
+  } catch (e) {}
+  if (draft) {
+    try {
+      recipes = JSON.parse(draft);
+      if (savedBase) {
+        var b = JSON.parse(savedBase);
+        baseVersion = b.version || "";
+        base = { version: baseVersion, recipes: b.recipes || [] };
+      }
+      renderTable();
+      msg("warn", "已恢复本浏览器上次的草稿（" + recipes.length +
+        " 条）。如需以网站现行版本为准，点“重新读取网站 recipes.json”。");
+      return;
+    } catch (e2) {}
+  }
+  loadFromSite();
+})();
+</script>
+</body>
+</html>
